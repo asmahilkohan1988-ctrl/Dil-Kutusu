@@ -99,6 +99,13 @@ main{flex:1;overflow-y:auto;padding-bottom:28px}
 .bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--c);border-radius:99px}
 .home-foot{display:flex;flex-wrap:wrap;gap:10px}
+.copy{margin:4px 0 0;font-size:.8em;color:var(--muted);text-align:center}
+.about{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.about-head{display:flex;gap:14px;align-items:center}
+.about-head img{border-radius:16px}
+.about-head h2{margin:0}
+.about h3{margin:8px 0 0;font-size:1em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.about p{margin:0}
 .btn{border:0;border-radius:16px;padding:12px 20px;font-weight:800;font-size:1.05em;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
 .btn.big{font-size:1.3em;padding:16px 28px;border-radius:20px}
@@ -1737,14 +1744,16 @@ function home(){
     <div class="home-foot">
       <button class="btn ghost" id="albumBtn">🗂️ Koleksiyonum (${S.stickers.length}/${STICKERS.length})</button>
       <button class="btn ghost" id="parentBtn">👪 Veli / öğretmen</button>
+      <button class="btn ghost" id="aboutBtn">ℹ️ Hakkında</button>
     </div>
+    <p class="copy">© 2026 Moh Asmahil Kohan · Dil Kutusu</p>
   </section>`;
   main.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{SFX.tap();start(b.dataset.m)});
   main.querySelectorAll('.subjects button').forEach(b=>b.onclick=()=>{S.subj=b.dataset.s;save();SFX.tap();home()});
   main.querySelectorAll('.grades button').forEach(b=>b.onclick=()=>{S.grade=+b.dataset.g;save();applySettings();SFX.tap();home()});
   $('#nameOk').onclick=()=>{S.name=$('#nameIn').value.trim();save();SFX.tap();home()};
   $('#nameIn').onkeydown=e=>{if(e.key==='Enter')$('#nameOk').click()};
-  $('#albumBtn').onclick=album;$('#parentBtn').onclick=parent;
+  $('#albumBtn').onclick=album;$('#parentBtn').onclick=parent;$('#aboutBtn').onclick=about;
   main.scrollTop=0;
 }
 
@@ -1918,6 +1927,19 @@ function album(){
 function sheet(html,bind){const sh=$('#sheet');sh.innerHTML=`<div class="sheet-back" id="back"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;sh.hidden=false;
   $('#back').onclick=e=>{if(e.target.id==='back')closeSheet()};bind&&bind();}
 function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML=''}
+function about(){
+  sheet(`<div class="about">
+    <div class="about-head"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2>Dil Kutusu</h2><small>Sürüm 1.0</small></div></div>
+    <h3>Amacı</h3>
+    <p>Dil Kutusu, <b>işitme kaybı olan</b>, konuşmada ve anlamada zorlanan çocuklar için hazırlanmış bir soru-cevap uygulamasıdır. Başta <b>ilkokul çağındaki öğrenciler</b> olmak üzere 1–6. sınıf öğrencilerine yöneliktir.</p>
+    <p>Çocukların cümlenin ögelerini, kelime türlerini, zamirleri, tekil ve çoğulu karıştırmadan öğrenmesine; Türkçe, Matematik, İngilizce, Hayat Bilgisi, Fen ve Sosyal Bilgiler konularını renkler, resimler ve seslerle eğlenerek tekrar etmesine yardımcı olur. Cevaplar dokunarak verilir; “Şimdi sen de söyle” kutuları çocuğu konuşmaya teşvik eder.</p>
+    <h3>Hazırlayan</h3>
+    <p><b>Moh Asmahil Kohan</b></p>
+    <p class="small">Uygulama; öğretmen, odyolog ve dil-konuşma terapistinin çalışmasını destekler, onların yerine geçmez.</p>
+    <p class="copy">© 2026 Moh Asmahil Kohan. Tüm hakları saklıdır.</p>
+  </div>
+  <button class="btn" id="close">Kapat</button>`,()=>{$('#close').onclick=closeSheet;});
+}
 function settings(){
   const T=(k,l,d)=>`<div class="row"><div><label id="l-${k}">${l}</label><small>${d}</small></div><button class="tog" role="switch" id="t-${k}" aria-labelledby="l-${k}" aria-checked="${S.set[k]}"></button></div>`;
   sheet(`<h2>Ayarlar</h2>

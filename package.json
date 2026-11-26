@@ -3,7 +3,7 @@
   "productName": "Dil Kutusu",
   "version": "1.0.0",
   "description": "İşitme kaybı olan 1–6. sınıf öğrencileri için Türkçe, Matematik, İngilizce, Hayat Bilgisi, Fen ve Sosyal Bilgiler etkinlikleri.",
-  "author": "Dil Kutusu",
+  "author": "Moh Asmahil Kohan",
   "license": "UNLICENSED",
   "private": true,
   "main": "electron/main.js",
@@ -25,6 +25,7 @@
   },
   "build": {
     "appId": "org.dilbahcesi.app",
+    "copyright": "© 2026 Moh Asmahil Kohan",
     "productName": "Dil Kutusu",
     "artifactName": "DilKutusu-${version}-${os}-${arch}.${ext}",
     "directories": {

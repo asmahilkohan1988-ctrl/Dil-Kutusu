@@ -1,7 +1,7 @@
 /* Dil Kutusu – çevrimdışı çalışma.
    Kodda değişiklik yaptığınızda aşağıdaki sürüm numarasını artırın (v1 → v2),
    böylece cihazlar yeni sürümü indirir. */
-const CACHE = 'dil-bahcesi-v6';
+const CACHE = 'dil-bahcesi-v7';
 const FILES = [
   './',
   './index.html',
